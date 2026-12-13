@@ -5,14 +5,15 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/huntmilman-glitch/MouseRush/raw/refs/heads/main/index.html">Download the game</a></strong>
+  <strong><a href="https://huntmilman-glitch.github.io/MouseRush/">Play online</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/huntmilman-glitch/MouseRush/raw/refs/heads/main/index.html">Download for offline play</a>
   &nbsp; · &nbsp; <a href="#how-to-play">How to play</a>
   &nbsp; · &nbsp; <a href="index.html">View source</a>
 </p>
 
 ## How to play
 
-Open the downloaded `index.html` in your browser. The game works offline.
+Play in your browser or download `index.html` and open it offline.
 
 Pick a **Speed** and a **Balls** count, then start anywhere on the field. The walls are safe. Touch a gray ball and the run ends.
 
