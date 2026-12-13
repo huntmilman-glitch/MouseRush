@@ -27,7 +27,7 @@ Six speeds and five ball counts give you **30 modes**. Each has its own personal
 <details>
 <summary><strong>Development and hosting</strong></summary>
 
-The entire game lives in [index.html](index.html). It uses Canvas 2D for rendering, Pointer Events for input and local storage for scores. You can edit the file and reload it directly in a browser.
+The GitHub repository is named `MouseRush` to preserve the original Pages URL. The entire game lives in [index.html](index.html). It uses Canvas 2D for rendering, Pointer Events for input and local storage for scores. You can edit the file and reload it directly in a browser.
 
 After editing the inline script or styles, update their SHA-256 hashes in the Content Security Policy. The browser checks the exact contents between each pair of tags, including whitespace.
 
