@@ -1,17 +1,39 @@
-# Cursor Rush
+<h1 align="center"><img src=".github/cover.png" alt="Cursor Rush" width="100%"></h1>
 
-A mouse-controlled survival game. Choose one of six speeds and five obstacle counts, then click the field or play button. Keep the black circle away from gray balls for as long as possible. Walls are safe. Click again after a collision to retry.
+<p align="center">
+  Guide the black dot through a moving field of gray balls. How long can you last?
+</p>
 
-Personal bests for all 30 combinations are stored locally in the browser. Leaving the window or switching tabs interrupts a run. On touchscreens, press and slide a finger or stylus like a trackpad. Lifting interrupts the run.
+<p align="center">
+  <strong><a href="https://github.com/huntmilman-glitch/MouseRush/raw/refs/heads/main/index.html">Download the game</a></strong>
+  &nbsp; · &nbsp; <a href="#how-to-play">How to play</a>
+  &nbsp; · &nbsp; <a href="index.html">View source</a>
+</p>
 
-## Run locally
+## How to play
 
-Download the raw `index.html` and open it in a modern browser. This single file includes the styles, Canvas game and SVG icons. It works offline without a build step.
+Open the downloaded `index.html` in your browser. The game works offline.
 
-## GitHub Pages
+Pick a **Speed** and a **Balls** count, then start anywhere on the field. The walls are safe. Touch a gray ball and the run ends.
 
-In Settings → Pages, select **Deploy from a branch**, choose **main** and **/(root)**, then save. Check the Pages deployment in Actions. The project URL is https://huntmilman-glitch.github.io/MouseRush/. No build step or npm dependencies are required.
+| Device | Start and steer |
+| :--- | :--- |
+| Mouse | Click once, then move the pointer. You can release the button. |
+| Touchscreen or stylus | Press and slide like a trackpad. Keep contact until the run ends. |
 
-## Credits and rights
+Six speeds and five ball counts give you **30 modes**. Each has its own personal best, saved in your browser. Switching tabs or leaving the window interrupts your run.
 
-The original Cursor Rush information dialog credits [mousedash.net](https://mousedash.net/) as the inspiration. The SVG artwork came from the supplied Cursor-Rush-mouse.html. Authorship and separate redistribution terms for the artwork are unverified. Fonts use the system stack. No project license has been assigned.
+<details>
+<summary><strong>Development and hosting</strong></summary>
+
+The entire game lives in [index.html](index.html). It uses Canvas 2D for rendering, Pointer Events for input and local storage for scores. You can edit the file and reload it directly in a browser.
+
+After editing the inline script or styles, update their SHA-256 hashes in the Content Security Policy. The browser checks the exact contents between each pair of tags, including whitespace.
+
+To host a copy on GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
+
+</details>
+
+## Credits
+
+Inspired by [Mouse Dash](https://mousedash.net/). The in-game SVG artwork came with the original Cursor Rush HTML file. Its author and redistribution terms are unverified.
