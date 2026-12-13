@@ -1,7 +1,9 @@
-<h1 align="center"><img src=".github/cover.png" alt="Cursor Rush" width="100%"></h1>
+# Cursor Rush
+
+![Cursor Rush in play with the mode controls and timer beside the field](.github/cover.png)
 
 <p align="center">
-  Guide the black dot through a moving field of gray balls. How long can you last?
+  Guide the black dot through a field of moving gray balls. How long can you last?
 </p>
 
 <p align="center">
@@ -13,9 +15,9 @@
 
 ## How to play
 
-Play in your browser or download `index.html` and open it offline.
+For offline play, save `index.html` and open it in your browser.
 
-Pick a **Speed** and a **Balls** count, then start anywhere on the field. The walls are safe. Touch a gray ball and the run ends.
+Choose a speed under **Speed** and an obstacle count under **Balls**, then start anywhere on the field. The walls are safe. Touch a gray ball and the run ends.
 
 | Device | Start and steer |
 | :--- | :--- |
@@ -27,7 +29,11 @@ Six speeds and five ball counts give you **30 modes**. Each has its own personal
 <details>
 <summary><strong>Development and hosting</strong></summary>
 
-The entire game lives in [index.html](index.html). It uses Canvas 2D for rendering, Pointer Events for input and local storage for scores. You can edit the file and reload it directly in a browser.
+The GitHub repository is named `MouseRush` to preserve the original Pages URL.
+
+**How the code is organized**
+
+Everything lives in [index.html](index.html). HTML defines the controls and CSS arranges them around the playfield. In the script, the engine moves the balls and checks for collisions. The renderer draws each frame on the canvas. The UI shows the timer and stores personal bests in the browser. The input handlers pass mouse, touch and stylus movements to the engine.
 
 After editing the inline script or styles, update their SHA-256 hashes in the Content Security Policy. The browser checks the exact contents between each pair of tags, including whitespace.
 
@@ -37,4 +43,8 @@ To host a copy on GitHub Pages, open **Settings → Pages**, select **Deploy fro
 
 ## Credits
 
-Inspired by [Mouse Dash](https://mousedash.net/). The in-game SVG artwork came with the original Cursor Rush HTML file. Its author and redistribution terms are unverified.
+Inspired by [Mouse Dash](https://mousedash.net/). The icons were drawn for Cursor Rush using simple geometric shapes. The screenshot shows the game in Chromium.
+
+## License
+
+[MIT License](LICENSE) © 2026 HuntMilman
