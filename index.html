@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cursor Rush</title>
+    <meta
+      name="description"
+      content="Cursor Rush is a minimalist reflex game. Dodge the balls and beat your personal best."
+    />
+    <meta name="theme-color" content="#f2f2f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cursor Rush" />
+    <meta
+      property="og:description"
+      content="A reflex game with 30 modes, precise collision detection and personal bests."
+    />
+    <link rel="icon" href="./assets/icon.svg" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Cursor Rush</h1>
+        <div class="tools">
+          <button
+            class="icon"
+            id="info"
+            type="button"
+            aria-label="About the game"
+            title="About the game"
+            aria-haspopup="dialog"
+            aria-controls="about"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5" />
+              <circle
+                cx="12"
+                cy="7.8"
+                r=".65"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+          </button>
+          <button
+            class="icon"
+            id="sound"
+            aria-pressed="false"
+            aria-label="Sound"
+            title="Enable sound"
+          >
+            <svg id="sound-off" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6" /></svg
+            ><svg id="sound-on" hidden aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div
+        class="modes"
+        id="speeds"
+        role="group"
+        aria-label="Speed in pixels per second"
+      ></div>
+      <div
+        class="modes density"
+        id="densities"
+        role="group"
+        aria-label="Number of balls"
+      ></div>
+      <div class="stats">
+        <div class="stat" title="Time">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2 2M9 2h6" /></svg
+          ><span class="sr-only">Time:</span><strong id="score">0.00</strong
+          ><small>s</small>
+        </div>
+        <div class="stat" title="Personal best">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 2h8"
+            /></svg
+          ><span class="sr-only">Personal best:</span
+          ><strong id="best">0.00</strong><small>s</small>
+        </div>
+        <div class="stat" title="Visible balls">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="7" cy="7" r="3" />
+            <circle cx="17" cy="11" r="3" />
+            <circle cx="8" cy="18" r="3" /></svg
+          ><span class="sr-only">Visible balls:</span
+          ><strong id="count">0</strong>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas
+          id="game"
+          width="700"
+          height="700"
+          aria-label="Cursor Rush playfield"
+          aria-describedby="instructions"
+        ></canvas>
+        <div class="overlay" id="overlay">
+          <button
+            id="start"
+            type="button"
+            aria-describedby="instructions"
+            aria-label="Start game"
+            title="Start game"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="sr-only" id="instructions">
+        Click the playfield and dodge the balls. Use your mouse to move. The
+        black circle stops at the walls; touching a wall is safe.
+      </p>
+      <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+      <noscript>JavaScript is required to play.</noscript>
+    </main>
+    <dialog id="about" aria-labelledby="about-title">
+      <div class="about-header">
+        <h2 id="about-title">About Cursor Rush</h2>
+        <button
+          class="icon"
+          id="close-info"
+          type="button"
+          aria-label="Close information"
+          title="Close"
+          autofocus
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="about-content">
+        <p>
+          Cursor Rush is a minimalist game of reflexes, precision and control.
+          Your goal is to survive as long as possible while dodging the gray
+          balls.
+        </p>
+        <h3>How to play</h3>
+        <ol>
+          <li>Choose the speed and number of obstacles.</li>
+          <li>Click the playfield or the center button to start.</li>
+          <li>Move the black circle using your mouse.</li>
+          <li>
+            Avoid the gray balls. The black circle stops at the walls without
+            losing. Click the field again after losing to retry.
+          </li>
+        </ol>
+        <h3>Inspiration</h3>
+        <p>
+          This project was inspired by
+          <a
+            href="https://mouse-dash.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >mouse-dash.net</a
+          >, the original source of the idea. Cursor Rush is an independent
+          reimplementation of the concept, aiming for more responsive controls
+          and a cleaner, easier-to-use interface.
+        </p>
+      </div>
+    </dialog>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
