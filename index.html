@@ -28,7 +28,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-zu4WkEEuIy5TwT1pDFLnRbXYuC3F5f5R3zC3r/fF21g='; style-src 'sha256-y/s/sQT8BttFG2g8miY6ERSwj/A46sp52/OFMIy/8XQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'sha256-OXtmpgWDHJddDWJ0h3QWPNsBCOUIsxNR2cbf3WUNlAI='; style-src 'sha256-y/s/sQT8BttFG2g8miY6ERSwj/A46sp52/OFMIy/8XQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <style>
       :root {
@@ -748,6 +748,7 @@
     <script>
       'use strict';
       // Simulation units: pixels on a square board, seconds for speeds.
+      // Engine: field settings, movement, collisions and personal bests.
       const W = 700,
         H = W,
         R = 12,
@@ -993,7 +994,7 @@
         };
       }
 
-      // Canvas rendering only. The browser adapter owns input and UI state.
+      // Rendering: draw the engine state on the canvas.
       function render(ctx, g, externalPlayer) {
         function circle(x, y, r, color) {
           ctx.fillStyle = color;
@@ -1040,6 +1041,7 @@
           return;
         }
         const g = createEngine();
+        // UI: saved scores, the information dialog and the playfield.
         const recordKey = 'cursor-rush-v7';
         function read(key, fallback) {
           try {
@@ -1238,6 +1240,7 @@
           stats();
           draw();
         }
+        // Input: start a run and handle pointer, keyboard and window events.
         function begin(pointerX, pointerY, t, offsetY = 0, keyboard = false) {
           if (g.status() === RUNNING) return;
           // Only the player is offset. Deltas always use consecutive pointer samples.

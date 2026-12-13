@@ -29,7 +29,11 @@ Six speeds and five ball counts give you **30 modes**. Each has its own personal
 <details>
 <summary><strong>Development and hosting</strong></summary>
 
-The GitHub repository is named `MouseRush` to preserve the original Pages URL. The entire game lives in [index.html](index.html). It uses Canvas 2D for rendering, Pointer Events for input and local storage for scores. You can edit the file and reload it directly in a browser.
+The GitHub repository is named `MouseRush` to preserve the original Pages URL.
+
+**How the code is organized**
+
+Everything lives in [index.html](index.html). HTML defines the controls and CSS arranges them around the playfield. In the script, the engine moves the balls and checks for collisions. The renderer draws each frame on the canvas. The UI shows the timer and stores personal bests in the browser. The input handlers pass mouse, touch and stylus movements to the engine.
 
 After editing the inline script or styles, update their SHA-256 hashes in the Content Security Policy. The browser checks the exact contents between each pair of tags, including whitespace.
 
