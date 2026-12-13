@@ -8,7 +8,6 @@ import {
   createEngine,
   recordCount,
 } from "./engine.js";
-import { createSound } from "./audio.js";
 function init() {
   const $ = (id) => document.getElementById(id);
   const canvas = $("game"),
@@ -22,8 +21,7 @@ function init() {
     return;
   }
   const engine = createEngine();
-  const recordKey = "mouse-dodge-v5",
-    soundKey = "mouse-dash-sound";
+  const recordKey = "mouse-dodge-v5";
   function read(key, fallback) {
     try {
       return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -37,20 +35,13 @@ function init() {
     } catch {}
   }
   let mode = 1,
-    density = 0,
-    sound = read(soundKey, false) === true;
+    density = 0;
   let rect,
     lastInput = -Infinity,
     lastX = NaN,
     lastY = NaN;
   let previous = 0,
     frameId = 0;
-  const soundEngine = createSound(() => {
-    sound = false;
-    write(soundKey, false);
-    soundUI();
-    $("status").textContent = "Sound is unavailable in this browser.";
-  });
   const records = read(recordKey, []);
   if (Array.isArray(records))
     records
@@ -64,12 +55,6 @@ function init() {
       Array.from({ length: recordCount }, (_, i) => engine.record(i)),
     );
   }
-  function soundUI() {
-    $("sound").setAttribute("aria-pressed", String(sound));
-    $("sound").title = sound ? "Mute sound" : "Enable sound";
-    $("sound-on").toggleAttribute("hidden", !sound);
-    $("sound-off").toggleAttribute("hidden", sound);
-  }
   const about = $("about");
   $("info").addEventListener("click", () => {
     if (about.open) return;
@@ -80,12 +65,6 @@ function init() {
   about.addEventListener("close", () =>
     $("info").focus({ preventScroll: true }),
   );
-  $("sound").addEventListener("click", () => {
-    sound = !sound;
-    write(soundKey, sound);
-    soundUI();
-    void soundEngine.setEnabled(sound);
-  });
   // A native cursor cannot be constrained by the browser. At a wall, draw the
   // clamped player in Canvas; inside the safe area, keep the native cursor.
   function useNative() {
@@ -158,7 +137,6 @@ function init() {
       stage.classList.add("play");
       $("status").textContent = "Game started.";
     } else if (s !== 0) {
-      if (s === 2) soundEngine.play();
       save();
       stage.classList.remove("play");
       overlay.hidden = false;
@@ -181,7 +159,6 @@ function init() {
       cancelAnimationFrame(frameId);
       frameId = 0;
     }
-    soundEngine.silence();
     engine.reset(mode, density);
     previous = 0;
     overlay.hidden = false;
@@ -194,8 +171,6 @@ function init() {
   }
   function begin(x, y, t, mouse = true) {
     if (engine.status() === 1) return;
-    soundEngine.silence();
-    if (sound) void soundEngine.setEnabled(true);
     lastInput = t;
     if (mouse) {
       lastX = x;
@@ -318,7 +293,6 @@ function init() {
     draw();
     if (engine.status() === 1) frameId = requestAnimationFrame(frame);
   }
-  soundUI();
   if ("ResizeObserver" in window) new ResizeObserver(size).observe(stage);
   else window.addEventListener("resize", size);
   size();
