@@ -17,11 +17,11 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='white'/%3E%3Ccircle cx='22' cy='43' r='11' fill='%23151515'/%3E%3Ccircle cx='43' cy='21' r='10' fill='%23aaa'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23171717%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2221%22%20r%3D%226%22%20fill%3D%22white%22/%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23aaa%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%23888%22/%3E%3C/svg%3E"
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-uxQntYPAklrHDUUpH2X3nZCrjOireW7OyZQ9L15sJHY='; style-src 'sha256-y/s/sQT8BttFG2g8miY6ERSwj/A46sp52/OFMIy/8XQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'sha256-zu4WkEEuIy5TwT1pDFLnRbXYuC3F5f5R3zC3r/fF21g='; style-src 'sha256-y/s/sQT8BttFG2g8miY6ERSwj/A46sp52/OFMIy/8XQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <style>
       :root {
@@ -606,15 +606,9 @@
             aria-controls="about"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 11v5" />
-              <circle
-                cx="12"
-                cy="7.8"
-                r=".65"
-                fill="currentColor"
-                stroke="none"
-              />
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none" />
+              <path d="M10.5 11H12v5.5M10 16.5h4" />
             </svg>
           </button>
         </header>
@@ -635,25 +629,23 @@
         <div class="stats">
           <div class="stat" title="Time">
             <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="13" r="8" />
-              <path d="M12 9v4l2 2M9 2h6" /></svg
-            ><span class="sr-only">Time:</span><strong id="score">0.00</strong
+              <circle cx="12" cy="13.5" r="8" />
+              <path d="M10 2h4M12 2v3M18 7l1.5-1.5M12 13.5l3-4" />
+            </svg><span class="sr-only">Time:</span><strong id="score">0.00</strong
             ><small>s</small>
           </div>
           <div class="stat" title="Personal best">
             <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 2h8"
-              /></svg
-            ><span class="sr-only">Personal best:</span
+              <path d="M6.5 3.5h11v5a5.5 5.5 0 0 1-11 0zM6.5 6H2.8q0 6 5 6M17.5 6h3.7q0 6-5 6M12 14v4M9 18h6l1 3H8z" />
+            </svg><span class="sr-only">Personal best:</span
             ><strong id="best">0.00</strong><small>s</small>
           </div>
           <div class="stat" title="Visible balls">
             <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="7" cy="7" r="3" />
-              <circle cx="17" cy="11" r="3" />
-              <circle cx="8" cy="18" r="3" /></svg
-            ><span class="sr-only">Visible balls:</span
+              <circle cx="12" cy="6" r="3.5" />
+              <circle cx="6" cy="17" r="3.5" />
+              <circle cx="18" cy="17" r="3.5" />
+            </svg><span class="sr-only">Visible balls:</span
             ><strong id="count">0</strong>
           </div>
         </div>
@@ -681,12 +673,8 @@
               title="Start game"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path
-                  d="m9 5 11 7-11 7z"
-                  fill="currentColor"
-                  stroke="none"
-                /></svg
-              ><span hidden>Try again</span>
+                <polygon points="7,4.5 20,12 7,19.5" fill="currentColor" />
+              </svg><span hidden>Try again</span>
             </button>
           </div>
         </div>
@@ -711,7 +699,8 @@
           autofocus
         >
           <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="m6 6 12 12M18 6 6 18" />
+            <line x1="5.5" y1="5.5" x2="18.5" y2="18.5" />
+            <line x1="5.5" y1="18.5" x2="18.5" y2="5.5" />
           </svg>
         </button>
       </div>
@@ -1130,7 +1119,7 @@
           const r = (R * rect.width) / W,
             hot = Math.ceil(r) + 1,
             size = hot * 2 + 1;
-          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${hot}" cy="${hot}" r="${r}" fill="#111"/></svg>`;
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><ellipse cx="${hot}" cy="${hot}" rx="${r}" ry="${r}" fill="#111"/></svg>`;
           stage.style.setProperty(
             '--game-cursor',
             `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hot} ${hot}, none`,
