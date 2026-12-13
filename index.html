@@ -21,7 +21,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-v3leBeG4tN2DSzc10PtymbcsWUz4LwQhAXirtfeo6uU='; style-src 'sha256-2pUMd7PWPDmCmwEZ5uwPA/Q9aplRaM4JVl01iE9C7JE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'sha256-ZLIzQzdmzKbKEYbu99MuRDjEyd8+4p0n6ZUIR2U0Ah4='; style-src 'sha256-F0owR3Q3ha1Hg7kvJ6bSparXWBS5BSxOHjlwGHA5Pno='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <style>
       :root {
@@ -51,21 +51,8 @@
         color: var(--ink);
       }
       main {
-        width: min(
-          calc(100% - 24px),
-          var(--field),
-          max(320px, calc(100vh - 228px))
-        );
-        margin: 18px auto 20px;
-      }
-      @supports (height: 100dvh) {
-        main {
-          width: min(
-            calc(100% - 24px),
-            var(--field),
-            max(320px, calc(100dvh - 228px))
-          );
-        }
+        width: min(var(--field), 100% - 24px, max(260px, 100dvh - 350px));
+        margin: 12px auto;
       }
       header {
         display: flex;
@@ -75,13 +62,13 @@
         margin-bottom: 12px;
       }
       h1 {
-        font-size: clamp(22px, 4vw, 29px);
+        white-space: nowrap;
+        font-size: clamp(20px, 4vw, 23px);
         font-weight: 650;
         letter-spacing: -0.7px;
         margin: 0;
         line-height: 1.2;
       }
-      .modes,
       .stats,
       .stat {
         display: flex;
@@ -90,7 +77,7 @@
       }
       .modes {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 5px;
         margin-bottom: 5px;
       }
@@ -233,18 +220,9 @@
         white-space: nowrap;
       }
       @media (max-width: 380px) {
-        main {
-          margin-top: 12px;
-        }
-        button.icon {
-          width: 44px;
-        }
         .modes button {
           font-size: 13px;
           padding: 4px 2px;
-        }
-        .group-icon {
-          display: none;
         }
         .stat {
           gap: 3px;
@@ -338,18 +316,11 @@
         }
       }
 
-      main {
-        width: min(700px, calc(100% - 24px), max(320px, 100dvh - 350px));
-        margin: 12px auto;
-      }
       .panel h2 {
         font-size: 14px;
         margin: 12px 0 6px;
       }
-      .modes,
-      .modes.density {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .density button { padding-inline: 2px; }
       .modes button[aria-pressed='true'] {
         font-weight: 700;
       }
@@ -397,10 +368,10 @@
         border-radius: 7px;
         border: 0;
       }
-      @media (max-width: 600px) and (max-height: 730px) {
+      @media (max-width: 999px) and (max-height: 730px) and (orientation: portrait) {
         main {
+          width: min(100% - 24px, max(230px, 100dvh - 270px));
           margin: 5px auto;
-          width: calc(100% - 24px);
         }
         .panel h2 {
           margin: 4px 0;
@@ -416,19 +387,22 @@
           padding: 4px 1px;
         }
       }
-      @media (min-width: 1000px) {
+      @media (min-width: 1000px), (orientation: landscape) and (min-width: 510px) and (max-height: 730px) {
         main {
-          --side: min(700px, calc(100vh - 32px), calc(100vw - 304px));
+          --space: 8px; --panel-gap: 16px;
           display: grid;
-          grid-template-columns: 248px var(--side);
-          gap: 24px;
+          grid-template-columns: 248px min(var(--field), 100dvh - 2 * var(--space), 100vw - 248px - 2 * var(--space) - var(--panel-gap));
+          gap: var(--panel-gap);
           width: max-content;
-          margin: 16px auto;
+          margin: var(--space) auto;
           align-items: start;
         }
-        .stage {
-          width: var(--side);
-        }
+        .stage { width: 100%; }
+        .stat strong { font-size: 15px; }
+      }
+      @media (min-width: 1000px) and (min-height: 501px) {
+        main { --space: 16px; --panel-gap: 24px; }
+        .stat strong { font-size: 20px; }
         .stats {
           flex-direction: column;
           align-items: start;
@@ -441,27 +415,6 @@
           height: auto;
           clip-path: none;
         }
-      }
-      .modes.density { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      .density button { padding-inline: 2px; }
-      h1 { white-space: nowrap; font-size: clamp(20px, 4vw, 23px); }
-      @media (max-width: 600px) and (max-height: 730px) {
-        main { width: min(100% - 24px, 100dvh - 270px); }
-      }
-      @media (min-width: 601px) and (max-height: 500px) {
-        main {
-          --side: min(100dvh - 16px, 100vw - 280px);
-          display: grid;
-          grid-template-columns: 248px var(--side);
-          gap: 16px;
-          width: max-content;
-          margin: 8px auto;
-          align-items: start;
-        }
-        .stage { width: var(--side); }
-        .stats { flex-direction: row; margin-top: 0; gap: 4px; }
-        .stat .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-        .stat strong { font-size: 15px; }
       }
     </style>
   </head>
@@ -644,11 +597,13 @@
         const t = c / (-b + Math.sqrt(d));
         return t <= 1 ? t : Infinity;
       }
+      const IDLE = 0, RUNNING = 1, COLLISION = 2, INTERRUPTED = 4;
+
       function createEngine() {
         const records = Array(30).fill(0);
         let mode = 1,
           density = 0,
-          state = 0,
+          state = IDLE,
           x = W / 2,
           y = H / 2;
         let balls = [],
@@ -729,12 +684,12 @@
           while (balls.length < population()) spawn();
         }
         function finish(reason) {
-          if (state !== 1) return;
+          if (state !== RUNNING) return;
           state = reason;
-          records[key()] = Math.max(records[key()], elapsed);
+          if (reason === COLLISION) records[key()] = Math.max(records[key()], elapsed);
         }
         function advance(end, tx, ty) {
-          if (state !== 1) return;
+          if (state !== RUNNING) return;
           const dt = Math.max(0, end - now),
             px = clamp(tx, W) - x,
             py = clamp(ty, H) - y;
@@ -759,7 +714,7 @@
           now += dt * t;
           elapsed = (now - started) / 1000;
           if (f !== Infinity) {
-            finish(2);
+            finish(COLLISION);
             return;
           }
           balls = balls.filter(
@@ -771,14 +726,14 @@
           reset(m, d) {
             mode = m;
             density = d;
-            state = 0;
+            state = IDLE;
             elapsed = 0;
             balls = [];
           },
           start(px, py, t, seed) {
             x = clamp(px, W);
             y = clamp(py, H);
-            state = 1;
+            state = RUNNING;
             now = started = t;
             elapsed = 0;
             rng = seed >>> 0 || 1;
@@ -794,13 +749,15 @@
           pointer(px, py, t) {
             advance(t, px, py);
           },
-          stop(reason, t) {
-            advance(t, x, y);
-            finish(reason);
+          stop(t) {
+            if (state !== RUNNING) return;
+            // Freeze positions at the last sample, but report the interruption time.
+            elapsed = (Math.max(now, t) - started) / 1000;
+            finish(INTERRUPTED);
           },
           status: () => state,
           elapsed: () => elapsed,
-          best: () => Math.max(records[key()], elapsed),
+          best: () => records[key()],
           record: (i) => records[i] || 0,
           setRecord(i, v) {
             if (i >= 0 && i < 30 && Number.isFinite(v) && v >= 0)
@@ -844,7 +801,7 @@
           lastInput = -Infinity,
           lastX = NaN,
           lastY = NaN;
-        let previous = 0,
+        let previous = IDLE,
           frameId = 0;
         const records = read(recordKey, []);
         if (Array.isArray(records))
@@ -856,9 +813,9 @@
           );
         }
         const about = $('about');
-        $('info').addEventListener('click', () => {
+        $('info').addEventListener('click', (e) => {
           if (about.open) return;
-          if (g.status() === 1) stop(4);
+          if (g.status() === RUNNING) interrupt(e);
           about.showModal();
         });
         $('close-info').addEventListener('click', () => about.close());
@@ -889,7 +846,7 @@
           ctx.fillStyle = '#fff';
           ctx.fillRect(0, 0, W, H);
           for (const b of g.balls()) circle(b.x, b.y, E, '#aaa');
-          if (g.status() !== 0 && (g.status() !== 1 || !useNative()))
+          if (g.status() !== IDLE && (g.status() !== RUNNING || !useNative()))
             circle(g.playerX(), g.playerY(), R, '#111');
         }
         function cursor() {
@@ -921,12 +878,12 @@
             ((e.clientY - rect.top) * H) / rect.height,
           ];
         }
-        function time(e) {
-          const t = e.timeStamp,
-            n = performance.now();
-          return Number.isFinite(t) && Math.abs(t - n) < 60000
-            ? Math.min(t, n)
-            : n;
+        // Frame and input timestamps share the performance time origin.
+        // Fall back to receipt time for legacy epoch timestamps.
+        function sampleTime(stamp) {
+          const current = performance.now();
+          return Number.isFinite(stamp) && stamp > 0 && stamp <= current
+            ? stamp : current;
         }
         function text(el, value) {
           if (el.textContent !== value) el.textContent = value;
@@ -950,32 +907,32 @@
           $('start').querySelector('span').hidden = !show;
           if (show) {
             $('duration').textContent = g.elapsed().toFixed(2) + ' s';
-            $('newBest').hidden = g.elapsed() <= priorBest;
+            $('newBest').hidden = g.status() !== COLLISION || g.elapsed() <= priorBest;
           }
         }
         function update() {
           const s = g.status();
           stats();
           if (s === previous) return;
-          if (s === 1) {
+          if (s === RUNNING) {
             document.documentElement.classList.add('running');
             overlay.hidden = true;
             stage.classList.add('play');
             $('status').textContent = 'Game started.';
-          } else if (s !== 0) {
+          } else if (s !== IDLE) {
             document.documentElement.classList.remove('running');
             const id = contact;
             contact = null;
             if (id !== null && stage.hasPointerCapture(id))
               stage.releasePointerCapture(id);
             result(true);
-            save();
+            if (s === COLLISION) save();
             stage.classList.remove('play');
             overlay.hidden = false;
             $('start').setAttribute('aria-label', 'Try again');
             $('start').title = 'Try again';
             $('status').textContent =
-              ({ 2: 'Collision', 4: 'Attempt interrupted' }[s] || 'Game over') +
+              (s === COLLISION ? 'Collision' : 'Attempt interrupted') +
               '. ' +
               g.elapsed().toFixed(2) +
               ' s.';
@@ -993,7 +950,7 @@
           }
           result(false);
           g.reset(mode, density);
-          previous = 0;
+          previous = IDLE;
           overlay.hidden = false;
           stage.classList.remove('play');
           $('start').setAttribute('aria-label', 'Start game');
@@ -1002,38 +959,37 @@
           stats();
           draw();
         }
-        function begin(x, y, t) {
-          if (g.status() === 1) return;
+        function begin(pointerX, pointerY, t, offsetY = 0) {
+          if (g.status() === RUNNING) return;
+          // Only the player is offset. Deltas always use consecutive pointer samples.
           lastInput = t;
-          lastX = x;
-          lastY = y;
+          lastX = pointerX;
+          lastY = pointerY;
           const a = new Uint32Array(1);
           if (globalThis.crypto?.getRandomValues) crypto.getRandomValues(a);
           else a[0] = Math.random() * 4294967296;
           priorBest = g.record(mode * populations.length + density);
-          previous = 0;
-          g.start(x, y, t, a[0]);
-          cursor();
+          g.start(pointerX, pointerY + offsetY, t, a[0]);
+          previous = IDLE;
+          if (g.status() === RUNNING) cursor();
           update();
           draw();
-          if (g.status() === 1) frameId = requestAnimationFrame(frame);
+          if (g.status() === RUNNING) frameId = requestAnimationFrame(frame);
         }
         function start(e) {
-          if (e.button !== 0 || !e.isPrimary || g.status() === 1) return;
+          if (e.button !== 0 || !e.isPrimary || g.status() === RUNNING) return;
           const [x, y] = pos(e);
           if (e.pointerType === 'mouse') {
-            begin(x, y, time(e));
+            begin(x, y, sampleTime(e.timeStamp));
             return;
           }
           contact = e.pointerId;
           stage.setPointerCapture(contact);
           const offset = Math.min(H / 4, (48 * H) / rect.height);
-          begin(x, y < offset + R ? y + offset : y - offset, time(e));
-          lastX = x;
-          lastY = y;
+          begin(x, y, sampleTime(e.timeStamp), y < offset + R ? offset : -offset);
         }
         function release(e) {
-          if (e.pointerId === contact) stop(4);
+          if (e.pointerId === contact) interrupt(e);
         }
         for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
           stage.addEventListener(name, release);
@@ -1046,33 +1002,34 @@
           window.addEventListener(
             name,
             (e) => {
-              if (g.status() === 1 && e.cancelable) e.preventDefault();
+              if (g.status() === RUNNING && e.cancelable) e.preventDefault();
             },
             { passive: false },
           );
         }
         $('start').addEventListener('click', (e) => {
-          if (e.detail === 0 && g.status() !== 1)
-            begin(W / 2, H / 2, performance.now());
+          if (e.detail === 0 && g.status() !== RUNNING)
+            begin(W / 2, H / 2, sampleTime(e.timeStamp));
         });
-        function stop(reason) {
-          if (g.status() !== 1) return;
-          g.stop(reason, performance.now());
+        function interrupt(event) {
+          if (g.status() !== RUNNING) return;
+          g.stop(sampleTime(event.timeStamp));
           update();
           draw();
         }
         function input(e) {
-          if (g.status() !== 1 || !e.isPrimary) return;
+          if (g.status() !== RUNNING || !e.isPrimary) return;
           if (
             contact === null
               ? e.pointerType !== 'mouse'
               : e.pointerId !== contact
           )
             return;
+          if (contact !== null && e.type !== 'pointermove') return;
           const wasNative = useNative();
           const samples = e.getCoalescedEvents?.() || [];
           for (const sample of [...samples, e]) {
-            const t = time(sample),
+            const t = sampleTime(sample.timeStamp),
               [x, y] = pos(sample);
             if (
               t < lastInput ||
@@ -1086,10 +1043,10 @@
             lastX = x;
             lastY = y;
             g.pointer(tx, ty, t);
-            if (g.status() !== 1) break;
+            if (g.status() !== RUNNING) break;
           }
           if (wasNative !== useNative()) cursor();
-          if (g.status() !== 1) {
+          if (g.status() !== RUNNING) {
             update();
             draw();
           } else if (
@@ -1111,9 +1068,9 @@
           });
         c.addEventListener('pointerleave', input, { passive: true });
         $('start').addEventListener('pointerdown', start);
-        window.addEventListener('blur', () => stop(4));
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) stop(4);
+        window.addEventListener('blur', interrupt);
+        document.addEventListener('visibilitychange', (e) => {
+          if (document.hidden) interrupt(e);
         });
         function controls(id, values, selected, apply, label) {
           const parent = $(id);
@@ -1124,8 +1081,8 @@
             b.title = label(value);
             b.setAttribute('aria-label', label(value));
             b.setAttribute('aria-pressed', String(i === selected));
-            b.addEventListener('click', () => {
-              if (g.status() === 1) stop(4);
+            b.addEventListener('click', (e) => {
+              if (g.status() === RUNNING) interrupt(e);
               apply(i);
               for (const other of parent.children)
                 other.setAttribute('aria-pressed', String(other === b));
@@ -1150,11 +1107,11 @@
         );
         function frame(t) {
           frameId = 0;
-          if (g.status() !== 1) return;
-          g.tick(t);
+          if (g.status() !== RUNNING) return;
+          g.tick(sampleTime(t));
           update();
           draw();
-          if (g.status() === 1) frameId = requestAnimationFrame(frame);
+          if (g.status() === RUNNING) frameId = requestAnimationFrame(frame);
         }
         if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage);
         else window.addEventListener('resize', size);
