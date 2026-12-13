@@ -1,7 +1,9 @@
-<h1 align="center"><img src=".github/cover.png" alt="Cursor Rush" width="100%"></h1>
+# Cursor Rush
+
+![Cursor Rush in play with the mode controls and timer beside the field](.github/cover.png)
 
 <p align="center">
-  Guide the black dot through a moving field of gray balls. How long can you last?
+  Guide the black dot through a field of moving gray balls. How long can you last?
 </p>
 
 <p align="center">
@@ -13,9 +15,9 @@
 
 ## How to play
 
-Play in your browser or download `index.html` and open it offline.
+For offline play, save `index.html` and open it in your browser.
 
-Pick a **Speed** and a **Balls** count, then start anywhere on the field. The walls are safe. Touch a gray ball and the run ends.
+Choose a speed under **Speed** and an obstacle count under **Balls**, then start anywhere on the field. The walls are safe. Touch a gray ball and the run ends.
 
 | Device | Start and steer |
 | :--- | :--- |
