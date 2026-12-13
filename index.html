@@ -21,7 +21,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-X/IBAbVlWEnNSrYZDAyzz6tu4gx/zKoJ823cWQLDHN8='; style-src 'sha256-EG3FeyiDQVrlbWt98Fcy5/keifo+FGyVlZ5tW5lD7hQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'sha256-uxQntYPAklrHDUUpH2X3nZCrjOireW7OyZQ9L15sJHY='; style-src 'sha256-y/s/sQT8BttFG2g8miY6ERSwj/A46sp52/OFMIy/8XQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <style>
       :root {
@@ -581,6 +581,14 @@
           width: min(100% - 20px, max(164px, 100dvh - 10px));
         }
       }
+      #mouse-dot {
+        position: absolute;
+        inset: 0 auto auto 0;
+        border-radius: 50%;
+        background: #111;
+        pointer-events: none;
+        will-change: transform;
+      }
     </style>
   </head>
   <body>
@@ -990,7 +998,7 @@
       }
 
       // Canvas rendering only. The browser adapter owns input and UI state.
-      function render(ctx, g, nativeCursor) {
+      function render(ctx, g, externalPlayer) {
         function circle(x, y, r, color) {
           ctx.fillStyle = color;
           ctx.beginPath();
@@ -1009,7 +1017,7 @@
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, W, H);
         for (const b of g.balls()) circle(b.x, b.y, E, '#aaa');
-        if (g.status() !== IDLE && (g.status() !== RUNNING || !nativeCursor))
+        if (g.status() !== IDLE && (g.status() !== RUNNING || !externalPlayer))
           circle(g.playerX(), g.playerY(), R, '#111');
       }
 
@@ -1085,7 +1093,21 @@
           keyboardRun = false,
           contact = null,
           priorBest = 0;
+        // Browser cursors can scale independently of the zoomed page.
+        const dot = document.createElement('div');
+        dot.id = 'mouse-dot';
+        dot.hidden = true;
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.width = (200 * R / W) + '%';
+        dot.style.height = (200 * R / H) + '%';
+        stage.append(dot);
+        function positionDot() {
+          const left = (g.playerX() - R) * rect.width / W;
+          const top = (g.playerY() - R) * rect.height / H;
+          dot.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+        }
         function useNative() {
+          if (window.devicePixelRatio !== 1 || window.visualViewport?.scale > 1) return false;
           return (
             contact === null &&
             lastX >= R &&
@@ -1095,7 +1117,10 @@
           );
         }
         function draw() {
-          render(ctx, g, useNative());
+          const mouse = g.status() === RUNNING && contact === null && Number.isFinite(lastX);
+          dot.hidden = !mouse || useNative();
+          if (!dot.hidden) positionDot();
+          render(ctx, g, mouse);
         }
         function cursor() {
           if (!rect || !useNative()) {
@@ -1348,6 +1373,7 @@
             return;
           }
           const wasNative = useNative();
+          const firstMouse = contact === null && !Number.isFinite(lastX);
           rect = c.getBoundingClientRect();
           const samples = e.getCoalescedEvents?.();
           const count = samples?.length ?? 0;
@@ -1383,11 +1409,14 @@
           if (g.status() !== RUNNING) {
             update();
             draw();
-          } else if (
-            contact === null &&
-            (!useNative() || wasNative !== useNative())
-          )
+          } else if (contact === null && !useNative()) {
+            if (firstMouse) return draw();
+            dot.hidden = false;
+            positionDot();
+          } else if (!wasNative && useNative()) {
+            dot.hidden = true;
             draw();
+          }
         }
         c.addEventListener('pointerdown', start);
         // Track movement outside the field so the player slides along its walls.
@@ -1481,6 +1510,8 @@
           draw();
           if (g.status() === RUNNING) frameId = requestAnimationFrame(frame);
         }
+        const viewport = window.visualViewport;
+        viewport?.addEventListener('resize', size);
         if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage);
         else window.addEventListener('resize', size);
         size();
