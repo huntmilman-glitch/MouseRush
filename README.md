@@ -38,3 +38,7 @@ To host a copy on GitHub Pages, open **Settings → Pages**, select **Deploy fro
 ## Credits
 
 Inspired by [Mouse Dash](https://mousedash.net/). The icons were drawn for Cursor Rush using simple geometric shapes. The screenshot shows the game in Chromium.
+
+## License
+
+[MIT License](LICENSE) © 2026 HuntMilman
